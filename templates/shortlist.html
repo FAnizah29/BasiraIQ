@@ -1,0 +1,45 @@
+{% set kept=groups.kept|length %}{% set lost=groups.lost|length %}{% set count=groups.all|length %}
+{% set sar=t('SAR','ر.س') %}
+{% macro money(value) %}{{'{:,.2f}'.format(value).removesuffix('.00')}}{% endmacro %}
+<section class="finder-summary" aria-live="polite">
+<div class="finder-stat"><div><span>{{t('Matching neighborhoods','الأحياء المطابقة')}}</span>
+<strong>{{count}} <small>/ {{total}}</small></strong></div>
+<div><span>{{t('Still qualify','تظل مطابقة')}}</span><strong>{{kept}}</strong></div>
+<div><span>{{t('Drop out','تخرج من القائمة')}}</span><strong>{{lost}}</strong></div></div>
+<div class="meter" aria-hidden="true">{% for i in range(total) %}<i class="{{'kept' if i<kept else 'lost' if i<count else ''}}"></i>{% endfor %}</div>
+<div class="finder-caption">{{t('Vacant months','أشهر الشغور')}} <b>{{scenario.vacancy}} {{t('→','←')}} {{filters.stress}}</b><span>{{total-count}} {{t('outside initial criteria','خارج المعايير الأولية')}}</span></div>
+</section>
+<article class="matches">
+<div class="row match-head"><h2>{{t('Your shortlist','قائمة النتائج')}}</h2>
+<select name="sort" form="criteria" aria-label="{{t('Sort matches','ترتيب النتائج')}}">
+{% for key,label in [('net_yield',t('Highest net yield','الأعلى عائدًا')),('net_income',t('Highest net income','الأعلى دخلًا')),('price',t('Lowest price','الأقل سعرًا'))] %}<option value="{{key}}" {{'selected' if filters.sort==key}}>{{label}}</option>{% endfor %}
+</select></div>
+<div class="tabs"><input type="hidden" name="group" form="criteria" value="{{filters.group}}">
+{% for key,title in [('all',t('All matches','كل النتائج')),('kept',t('Still qualify','تظل مطابقة')),('lost',t('Drop out','تخرج من القائمة'))] %}
+<button data-group="{{key}}" aria-pressed="{{'true' if filters.group==key else 'false'}}">{{title}} <span>{{groups[key]|length}}</span></button>
+{% endfor %}</div>
+{% if groups[filters.group] %}
+<div class="result-grid column-head"><span>{{t('Neighborhood','الحي')}}</span><span>{{t('Total cost','التكلفة الإجمالية')}}</span><span>{{t('Net income','صافي الدخل')}}</span><span>{{t('Net yield','صافي العائد')}}</span><span>{{t('Stressed yield','العائد بعد الاختبار')}}</span></div>
+{% for row in groups[filters.group] %}
+<details class="result">
+<summary class="result-grid">
+<span class="district"><small>{{'%02d'|format(loop.index)}}</small>{{district_names[row.name]}}</span>
+<span><em>{{t('Total cost','التكلفة الإجمالية')}}</em>{{money(row.total_cost)}}</span>
+<span><em>{{t('Net income','صافي الدخل')}}</em>{{money(row.net_income)}}</span>
+<strong><em>{{t('Net yield','صافي العائد')}}</em>{{'%.2f'|format(row.net_yield)}}%</strong>
+<span class="{{'pass' if row.stays else 'fail'}}"><em>{{t('Stressed yield','العائد بعد الاختبار')}}</em><bdi>{{'%.4f'|format(row.stressed)}}%</bdi> {{'✓' if row.stays else '×'}}</span><i></i>
+</summary>
+<div class="extra"><div>{{t('Purchase price','سعر الشراء')}} <b>{{money(row.price)}} {{sar}}</b></div>
+<div>{{t('Annual rent','الإيجار السنوي')}} <b>{{money(row.annual_rent)}} {{sar}}</b></div>
+<a class="link" href="{{url_for('explore',district=row.name,**scenario)}}">{{t('View map','عرض الخريطة')}}</a>
+<a class="link" href="{{url_for('analyzer.property_page',district=row.name,target=filters.target,**scenario)}}">{{t('Analyze property','تحليل العقار')}} {{t('→','←')}}</a></div>
+</details>
+{% endfor %}
+<p class="note">{{t('Amounts in SAR. Net income is annual. Select a row for details.','المبالغ بالريال السعودي والدخل الصافي سنوي. اختر صفًا لعرض التفاصيل.')}}</p>
+{% else %}
+<div class="no-results"><h3>{{t('No matching neighborhoods','لا توجد أحياء مطابقة')}}</h3>
+{% if not count %}<p>{{t('Try increasing your budget or reducing the area or minimum yield.','جرّب زيادة الميزانية أو خفض المساحة أو الحد الأدنى للعائد.')}}</p>
+<a class="link" href="/finder">{{t('Reset filters','إعادة ضبط الفلاتر')}}</a>
+{% else %}<button class="link" data-group="all">{{t('Show all matches','عرض كل النتائج')}}</button>{% endif %}</div>
+{% endif %}
+</article>

@@ -1,0 +1,38 @@
+{% macro cash(value) %}{{'{:,.2f}'.format(value).removesuffix('.00')}}{% endmacro %}
+{% macro pct(value) %}{{'%.2f'|format(value)}}%{% endmacro %}
+{% set sar=t('SAR','ر.س') %}
+<div class="summary" data-price="{{cash(data.estimates.price)}}" data-rent="{{cash(data.estimates.annual_rent)}}">
+<div class="hero">
+<div class="hero-place">{{district_names[name]}} <span>·</span> {{'%g'|format(scenario.area)}} {{t('m²','م²')}}</div>
+<div class="hero-label">{{t('Net rental yield','صافي العائد الإيجاري')}}</div>
+<div class="hero-rate"><strong dir="ltr">{{pct(data.rate)}}</strong>
+<span class="badge">{{t('Meets target','يحقق الهدف') if data.passed else t('Below target','أقل من الهدف')}} · <bdi dir="ltr">{{'%g'|format(data.target)}}%</bdi></span></div>
+</div>
+<div class="kpis">
+{% for label,value in [(t('Total cost','التكلفة الإجمالية'),cash(data.cost)),(t('Annual net income','صافي الدخل السنوي'),cash(data.income)),(t('Gross yield','العائد الإجمالي'),pct(data.gross))] %}
+<div>{{label}}<strong><bdi dir="ltr">{{value}}</bdi> {% if not loop.last %}<small>{{sar}}</small>{% endif %}</strong></div>
+{% endfor %}</div>
+</div>
+<article class="flow">
+<div class="row"><h2>{{t('Rental income','الدخل الإيجاري')}}</h2>
+<div class="switch"><button data-period="year" aria-pressed="true">{{t('Annual','سنوي')}}</button><button data-period="month" aria-pressed="false">{{t('Monthly','شهري')}}</button></div></div>
+{% for period,divisor in [('year',1),('month',12)] %}
+<div data-flow="{{period}}" {{'hidden' if period=='month'}}>
+{% set income=[data.income,0]|max %}{% set total=income+data.loss+scenario.expenses %}
+{% set components=[(t('Net income','صافي الدخل'),income),(t('Vacancy loss','فاقد الشغور'),data.loss),(t('Expenses','المصاريف'),scenario.expenses)] %}
+<div class="stack" aria-hidden="true">{% for label,amount in components %}<i style="width:{{100*amount/total if total else 0}}%"></i>{% endfor %}</div>
+<div class="amounts">
+{% for label,amount in components %}<div><span>{{label}}</span><strong dir="ltr">{{cash((data.income if loop.first else amount)/divisor)}}</strong></div>{% endfor %}</div>
+<div class="row footnote"><span>{{t('Full rent','الإيجار الكامل')}} <bdi>{{cash(data.rent/divisor)}}</bdi> {{sar}}</span>
+<span>{{t('Monthly average','متوسط شهري') if period=='month' else t('Annual amounts','مبالغ سنوية')}} · {{sar}}</span></div>
+{% if data.income<0 %}<p class="loss">{{t('Costs exceed collected rent. The bar shows vacancy losses and expenses.','التكاليف تتجاوز الإيجار المحصّل. يعرض الشريط فاقد الشغور والمصاريف.')}}</p>{% endif %}
+</div>{% endfor %}</article>
+<article class="sensitivity"><div class="row"><h2>{{t('Vacancy impact','أثر الشغور')}}</h2>
+<span class="limit">{% if data.limit is none %}{{t('Target unreachable','لا يمكن تحقيق الهدف')}}{% else %}{{t('Max. vacant months','أقصى عدد لأشهر الشغور')}} <b>{{data.limit}}</b>{% endif %}</span></div>
+{% set high=[data.curve[0],0]|max %}{% set low=[data.curve[-1],0]|min %}{% set span=high-low or 1 %}
+<div class="curve" dir="ltr" style="--zero:{{-100*low/span}}%">
+{% for rate in data.curve %}<button data-month="{{loop.index0}}" data-rate="{{pct(rate)}}" aria-pressed="{{'true' if loop.index0==scenario.vacancy else 'false'}}" aria-label="{{t('Vacant months','أشهر الشغور')}} {{loop.index0}} · {{pct(rate)}}">
+<i class="{{'below' if rate<0}}" style="height:{{rate|abs*100/span}}%;bottom:{{100*([rate,0]|min-low)/span}}%"></i><span>{{loop.index0}}</span></button>{% endfor %}
+</div>
+<div class="row footnote"><span>{{t('Select a month to test vacancy','اختر عدد أشهر الشغور لتجربة أثره')}}</span><bdi dir="ltr" id="preview">{{pct(data.rate)}}</bdi></div>
+</article>

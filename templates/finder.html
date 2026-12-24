@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+{% macro field(key,title,unit,minimum=0,maximum=1000000000000) %}
+<label>{{title}}<span class="finder-input"><input type="number" inputmode="decimal" required min="{{minimum}}" max="{{maximum}}" step="any" name="{{key}}" value="{{(filters.get(key,scenario.get(key))|string).removesuffix('.0')}}"><span>{{unit}}</span></span></label>
+{% endmacro %}
+{% set sar=t('SAR','ر.س') %}
+<section class="intro"><div><h1>{{t('Investment finder','البحث عن استثمار')}}</h1>
+<div class="meta">{{icon('pin')}} {{t('Riyadh apartments','شقق الرياض')}} <i></i> {{t('Cash purchase','شراء نقدي')}} <i></i> {{t('Oct 2025 – Sep 2026','أكتوبر 2025 – سبتمبر 2026')}}</div></div>
+<a class="btn" href="/finder">{{icon('reset')}} {{t('Reset filters','إعادة ضبط الفلاتر')}}</a></section>
+<div class="finder-layout">
+<article class="criteria">
+<form id="criteria" action="/finder">
+<h2>{{icon('edit')}} {{t('Search criteria','معايير البحث')}}</h2>
+{{field('budget',t('Cash budget','الميزانية النقدية'),sar,0.01)}}
+<p class="note">{{t('Includes one-time purchase fees.','تشمل رسوم الشراء لمرة واحدة.')}}</p>
+<div class="fields">{{field('target',t('Min. net yield','أدنى عائد صافٍ'),'%')}}{{field('area',t('Apartment area','مساحة الشقة'),t('m²','م²'),0.01,10000)}}</div>
+<div class="fields">{{field('fees',t('Purchase fees','رسوم الشراء'),sar)}}{{field('expenses',t('Annual expenses','المصاريف السنوية'),sar)}}</div>
+<h3>{{icon('calendar')}} {{t('Vacancy test','اختبار الشغور')}}</h3>
+{% for k,title in [('vacancy',t('Expected vacant months','أشهر الشغور المتوقعة')),('stress',t('Vacant months under stress','أشهر الشغور في الاختبار'))] %}
+{% set v=scenario.vacancy if k=='vacancy' else filters.stress %}
+<label class="slide"><span class="row">{{title}}<output id="{{k}}Value">{{v}}</output></span>
+<input dir="ltr" type="range" name="{{k}}" min="0" max="12" step="1" value="{{v}}"></label>
+<div class="ticks" dir="ltr"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span></div>
+{% endfor %}
+<p class="note">{{t('Only vacancy changes in the second test.','يتغير عدد أشهر الشغور فقط في الاختبار الثاني.')}}</p>
+<p id="feedback" role="status" hidden></p>
+<a class="btn primary jump" href="#shortlist">{{t('View matches','عرض النتائج')}} ↓</a>
+<noscript><button class="btn primary">{{t('Search','بحث')}}</button></noscript>
+</form></article>
+<div class="finder-results" id="shortlist">{% include 'shortlist.html' %}</div>
+</div>{% endblock %}

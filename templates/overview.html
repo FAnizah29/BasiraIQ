@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+{% macro money(x) %}{{ "{:,.0f}".format(x) }}{% endmacro %}
+{% macro rate(x) %}{{ "%.2f"|format(x) }}%{% endmacro %}
+{% if invalid %}<p role="alert">{{t('Invalid scenario. Showing defaults. Check the ranges under Edit assumptions.','مدخلات غير صالحة. نعرض القيم الافتراضية. راجع النطاقات في إعدادات الافتراضات.')}}</p>{% endif %}
+<section class="intro">
+<div><h1>{{t('Market overview','نظرة عامة على السوق')}}</h1>
+<div class="meta">{{icon('pin')}} {{t('Riyadh, Saudi Arabia','الرياض، السعودية')}} <i></i> {{t('Apartments','الشقق')}} <i></i> {{icon('calendar')}} {{t('Oct 2025 – Sep 2026','أكتوبر 2025 – سبتمبر 2026')}}</div></div>
+<button class="btn primary" data-open="settings">{{icon('edit')}} {{t('Edit assumptions','تعديل الافتراضات')}}</button>
+</section>
+<section class="metrics" aria-label="{{t('Summary','الملخص')}}">
+{% for symbol,label,value,unit,note in [
+('home','Median purchase price',money(medians.price),'SAR', '%g m² apartment'|format(scenario.area)),
+('wallet','Median annual rent',money(medians.annual_rent),'SAR','At full occupancy'),
+('chart','Median net yield',rate(medians.net_yield),'', '%d vacant month%s'|format(scenario.vacancy,'' if scenario.vacancy==1 else 's')),
+('city','Neighborhoods',rows|length,'','Riyadh districts covered')] %}
+<article><div class="label"><span>{{icon(symbol)}}</span>{{t(label,{'home':'وسيط سعر الشراء','wallet':'وسيط الإيجار السنوي','chart':'وسيط صافي العائد','city':'الأحياء'}[symbol])}}</div><strong>{{value}} <small>{{t(unit,'ر.س' if unit else '')}}</small></strong><div class="note">{{t(note,{'home':'شقة بمساحة %g م²'|format(scenario.area),'wallet':'عند الإشغال الكامل','chart':'أشهر الشغور: %d'|format(scenario.vacancy),'city':'حيًا في الرياض'}[symbol])}}</div></article>
+{% endfor %}
+</section>
+<section class="panels" id="rankings">
+<article class="ranking">
+<div class="row"><h2>{{t('Yield rankings','ترتيب العوائد')}}</h2><div class="switch"><button aria-pressed="true" data-mode="net">{{t('Net','الصافي')}}</button><button aria-pressed="false" data-mode="gross">{{t('Gross','الإجمالي')}}</button></div></div>
+{% for mode,items in [('net',rows),('gross',gross)] %}
+<div class="bars" id="{{mode}}" {% if mode=='gross' %}hidden{% endif %}>
+{% set key=mode+'_yield' %}
+{% set scale=[items[0][key]|abs,items[5][key]|abs,0.001]|max %}
+{% for r in items[:6] %}
+<button class="bar" data-name="{{r.name}}"><span>{{district_names[r.name]}}</span><span class="track"><b class="{{'negative' if r[key]<0}}" style="width:{{100*r[key]|abs/scale}}%"></b></span><strong>{{rate(r[key])}}</strong></button>
+{% endfor %}
+</div>
+{% endfor %}
+<a class="link" href="#districts">{{t('View all 20 neighborhoods','عرض الأحياء العشرين')}} {{icon('arrow')}}</a>
+</article>
+{% set top=rows[0] %}
+<article class="spot">
+<div class="eyebrow">{{icon('star')}} {{t('Highest net yield','أعلى عائد صافٍ')}}</div>
+<h2>{{district_names[top.name]}}</h2>
+<div class="pair"><div>{{t('Net yield','صافي العائد')}}<strong>{{rate(top.net_yield)}}</strong></div><div>{{t('Annual net income','صافي الدخل السنوي')}}<strong>{{money(top.net_income)}} <small>{{t('SAR','ر.س')}}</small></strong></div></div>
+<button class="link" data-name="{{top.name}}">{{t('View details','عرض التفاصيل')}} {{icon('arrow')}}</button>
+</article>
+</section>
+<article id="districts"><div class="row"><h2>{{t('Neighborhood benchmarks','مؤشرات الأحياء')}}</h2><label class="search">{{icon('search')}}<input type="search" placeholder="{{t('Search neighborhoods','ابحث عن حي')}}" aria-label="{{t('Search neighborhoods','ابحث عن حي')}}"></label></div>
+<div class="scroll"><table><thead><tr>
+{% for heading in ['Neighborhood','Price (SAR)','Annual rent (SAR)','Gross yield','Net yield'] %}
+<th {% if loop.last %}aria-sort="descending"{% endif %}><button data-column="{{loop.index0}}">{{t(heading,['الحي','السعر (ر.س)','الإيجار السنوي (ر.س)','العائد الإجمالي','صافي العائد'][loop.index0])}} {{icon('sort')}}</button></th>
+{% endfor %}<th></th></tr></thead>
+<tbody>{% for r in rows %}
+<tr><td><button data-name="{{r.name}}">{{district_names[r.name]}}</button></td>
+{% for k in ['price','annual_rent','gross_yield','net_yield'] %}<td data-value="{{r[k]}}">{{rate(r[k]) if 'yield' in k else money(r[k])}}</td>{% endfor %}
+<td>{{icon('next')}}</td></tr>
+{% endfor %}</tbody></table></div><p id="empty" hidden>{{t('No matching neighborhoods. Try a different spelling.','لا توجد أحياء مطابقة. جرّب كتابة أخرى.')}}</p></article>
+<dialog id="details" aria-labelledby="districtTitle">{{close()}}<div class="eyebrow">{{t('Neighborhood details','تفاصيل الحي')}}</div><h2 id="districtTitle"></h2><dl></dl><a class="btn" id="detailAnalyze" href="{{url_for('analyzer.property_page', **scenario)}}">{{t('Analyze property','تحليل العقار')}}</a> <button class="btn primary" data-open="settings">{{t('Edit assumptions','تعديل الافتراضات')}}</button></dialog>
+<script type="application/json" id="records">{{rows|tojson}}</script>
+{% endblock %}

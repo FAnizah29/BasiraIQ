@@ -1,0 +1,533 @@
+{
+  "city": "Riyadh",
+  "as_of": "2026-12-23",
+  "currency": "SAR",
+  "scope": "20 selected districts with both property types. Descriptive benchmarks only. No individual properties, current quotes or forecasts.",
+  "periods": {
+    "sales": "2025-10 to 2026-09",
+    "rent": "2025-07 to 2026-06",
+    "zoad": "2025-10 to 2026-09"
+  },
+  "method": {
+    "source": "Khaled Alsolami district pages summarizing REGA and Ejar. Each district has its own source URL.",
+    "sale_sar_m2": "Historical average sale price by registered area, weighted by transactions in quarters with published prices. Use unit area for apartments and deed plot area for villas.",
+    "avg_sold_area_m2": "Mean registered area for sold properties. It is not an area measure of leased properties.",
+    "sales": "Sales reported by the district source, not citywide sales.",
+    "wide_quarter_spread": "Source marked the highest quarterly average as more than 40% above the lowest. This is not a measure of investment risk.",
+    "rent_sar_year_unit": "Average yearly rent per whole unit, not per square meter. Leased and sold units differ.",
+    "leases": "Ejar contracts for the corresponding property type.",
+    "zoad": "Apartment-only secondary benchmarks. Zoad derives part of the annual rent per square meter using earlier rented sizes. Use its own sale and rental metrics together. Its count filters and periods differ from the district sources.",
+    "zoad_sale_sar_m2": "Average apartment sale price per m² in Zoad's annual comparison.",
+    "zoad_derived_rent_sar_m2_year": "Estimated annual apartment rent per m² from Zoad's annual comparison.",
+    "zoad_sales": "Apartment sales in Zoad's comparison.",
+    "zoad_leases": "Apartment leases in Zoad's comparison."
+  },
+  "references": {
+    "REGA": "https://rei.rega.gov.sa/en/cities/riyadh",
+    "Ejar_indicators": "https://rei.rega.gov.sa/en/advanced-search/rental-market",
+    "rent_table": "https://khaledalsolami.com/rents/",
+    "zoad": "https://zoad.net/markets/en/sa-riyadh/report/index.html"
+  },
+  "neighborhoods": [
+    {
+      "name_ar": "القيروان",
+      "source": "https://khaledalsolami.com/area/al-qirawan/",
+      "name_en": "Al-Qairawan",
+      "apartment": {
+        "sale_sar_m2": 6476,
+        "avg_sold_area_m2": 135,
+        "sales": 291,
+        "wide_quarter_spread": true,
+        "rent_sar_year_unit": 54388,
+        "leases": 4616,
+        "zoad_sale_sar_m2": 6476,
+        "zoad_derived_rent_sar_m2_year": 431,
+        "zoad_sales": 291,
+        "zoad_leases": 4636
+      },
+      "villa": {
+        "sale_sar_m2": 10345,
+        "avg_sold_area_m2": 393,
+        "sales": 85,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 154180,
+        "leases": 363
+      }
+    },
+    {
+      "name_ar": "الملقا",
+      "source": "https://khaledalsolami.com/area/al-malqa/",
+      "name_en": "Al-Malqa",
+      "apartment": {
+        "sale_sar_m2": 9619,
+        "avg_sold_area_m2": 139,
+        "sales": 145,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 52643,
+        "leases": 15690,
+        "zoad_sale_sar_m2": 9619,
+        "zoad_derived_rent_sar_m2_year": 410,
+        "zoad_sales": 145,
+        "zoad_leases": 16439
+      },
+      "villa": {
+        "sale_sar_m2": 12698,
+        "avg_sold_area_m2": 531,
+        "sales": 104,
+        "wide_quarter_spread": true,
+        "rent_sar_year_unit": 177618,
+        "leases": 450
+      }
+    },
+    {
+      "name_ar": "النرجس",
+      "source": "https://khaledalsolami.com/area/an-narjis/",
+      "name_en": "Al-Narjis",
+      "apartment": {
+        "sale_sar_m2": 9223,
+        "avg_sold_area_m2": 138,
+        "sales": 970,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 49781,
+        "leases": 17892,
+        "zoad_sale_sar_m2": 9223,
+        "zoad_derived_rent_sar_m2_year": 394,
+        "zoad_sales": 970,
+        "zoad_leases": 18697
+      },
+      "villa": {
+        "sale_sar_m2": 12538,
+        "avg_sold_area_m2": 336,
+        "sales": 362,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 117722,
+        "leases": 1358
+      }
+    },
+    {
+      "name_ar": "الياسمين",
+      "source": "https://khaledalsolami.com/area/al-yasmin/",
+      "name_en": "Al-Yasmin",
+      "apartment": {
+        "sale_sar_m2": 8239,
+        "avg_sold_area_m2": 133,
+        "sales": 189,
+        "wide_quarter_spread": true,
+        "rent_sar_year_unit": 49177,
+        "leases": 9393,
+        "zoad_sale_sar_m2": 8239,
+        "zoad_derived_rent_sar_m2_year": 377,
+        "zoad_sales": 189,
+        "zoad_leases": 9428
+      },
+      "villa": {
+        "sale_sar_m2": 5307,
+        "avg_sold_area_m2": 409,
+        "sales": 186,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 124140,
+        "leases": 515
+      }
+    },
+    {
+      "name_ar": "العارض",
+      "source": "https://khaledalsolami.com/area/al-arid/",
+      "name_en": "Al-Arid",
+      "apartment": {
+        "sale_sar_m2": 8307,
+        "avg_sold_area_m2": 123,
+        "sales": 486,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 43167,
+        "leases": 13909,
+        "zoad_sale_sar_m2": 8307,
+        "zoad_derived_rent_sar_m2_year": 351,
+        "zoad_sales": 486,
+        "zoad_leases": 14184
+      },
+      "villa": {
+        "sale_sar_m2": 7842,
+        "avg_sold_area_m2": 360,
+        "sales": 253,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 206404,
+        "leases": 1854
+      }
+    },
+    {
+      "name_ar": "المونسية",
+      "source": "https://khaledalsolami.com/area/al-munsiyah/",
+      "name_en": "Al-Munsiyah",
+      "apartment": {
+        "sale_sar_m2": 7500,
+        "avg_sold_area_m2": 135,
+        "sales": 325,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 35138,
+        "leases": 18102,
+        "zoad_sale_sar_m2": 7500,
+        "zoad_derived_rent_sar_m2_year": 298,
+        "zoad_sales": 325,
+        "zoad_leases": 19191
+      },
+      "villa": {
+        "sale_sar_m2": 4804,
+        "avg_sold_area_m2": 398,
+        "sales": 146,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 113616,
+        "leases": 931
+      }
+    },
+    {
+      "name_ar": "الرمال",
+      "source": "https://khaledalsolami.com/area/ar-rimal/",
+      "name_en": "Al-Rimal",
+      "apartment": {
+        "sale_sar_m2": 5535,
+        "avg_sold_area_m2": 131,
+        "sales": 897,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 31385,
+        "leases": 20346,
+        "zoad_sale_sar_m2": 5535,
+        "zoad_derived_rent_sar_m2_year": 256,
+        "zoad_sales": 897,
+        "zoad_leases": 21489
+      },
+      "villa": {
+        "sale_sar_m2": 4304,
+        "avg_sold_area_m2": 358,
+        "sales": 309,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 74289,
+        "leases": 2585
+      }
+    },
+    {
+      "name_ar": "الروضة",
+      "source": "https://khaledalsolami.com/area/ar-rawdah/",
+      "name_en": "Al-Rawdah",
+      "apartment": {
+        "sale_sar_m2": 8327,
+        "avg_sold_area_m2": 124,
+        "sales": 109,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 31363,
+        "leases": 7105,
+        "zoad_sale_sar_m2": 8327,
+        "zoad_derived_rent_sar_m2_year": 287,
+        "zoad_sales": 109,
+        "zoad_leases": 7334
+      },
+      "villa": {
+        "sale_sar_m2": 4547,
+        "avg_sold_area_m2": 547,
+        "sales": 67,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 78765,
+        "leases": 287
+      }
+    },
+    {
+      "name_ar": "القادسية",
+      "source": "https://khaledalsolami.com/area/al-qadisiyah/",
+      "name_en": "Al-Qadisiyah",
+      "apartment": {
+        "sale_sar_m2": 5360,
+        "avg_sold_area_m2": 150,
+        "sales": 98,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 29929,
+        "leases": 6985,
+        "zoad_sale_sar_m2": 5360,
+        "zoad_derived_rent_sar_m2_year": 268,
+        "zoad_sales": 98,
+        "zoad_leases": 7303
+      },
+      "villa": {
+        "sale_sar_m2": 3102,
+        "avg_sold_area_m2": 462,
+        "sales": 53,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 69993,
+        "leases": 224
+      }
+    },
+    {
+      "name_ar": "اليرموك",
+      "source": "https://khaledalsolami.com/area/al-yarmuk/",
+      "name_en": "Al-Yarmuk",
+      "apartment": {
+        "sale_sar_m2": 6860,
+        "avg_sold_area_m2": 128,
+        "sales": 279,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 29229,
+        "leases": 18821,
+        "zoad_sale_sar_m2": 6860,
+        "zoad_derived_rent_sar_m2_year": 278,
+        "zoad_sales": 279,
+        "zoad_leases": 19816
+      },
+      "villa": {
+        "sale_sar_m2": 4150,
+        "avg_sold_area_m2": 440,
+        "sales": 77,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 74402,
+        "leases": 365
+      }
+    },
+    {
+      "name_ar": "ظهرة لبن",
+      "source": "https://khaledalsolami.com/area/dhahrat-laban/",
+      "name_en": "Dhahrat Laban",
+      "apartment": {
+        "sale_sar_m2": 5008,
+        "avg_sold_area_m2": 145,
+        "sales": 500,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 28395,
+        "leases": 32833,
+        "zoad_sale_sar_m2": 5008,
+        "zoad_derived_rent_sar_m2_year": 248,
+        "zoad_sales": 500,
+        "zoad_leases": 33726
+      },
+      "villa": {
+        "sale_sar_m2": 3457,
+        "avg_sold_area_m2": 462,
+        "sales": 128,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 53728,
+        "leases": 506
+      }
+    },
+    {
+      "name_ar": "الخليج",
+      "source": "https://khaledalsolami.com/area/al-khaleej/",
+      "name_en": "Al-Khaleej",
+      "apartment": {
+        "sale_sar_m2": 5666,
+        "avg_sold_area_m2": 165,
+        "sales": 75,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 27009,
+        "leases": 13124,
+        "zoad_sale_sar_m2": 5667,
+        "zoad_derived_rent_sar_m2_year": 254,
+        "zoad_sales": 53,
+        "zoad_leases": 13400
+      },
+      "villa": {
+        "sale_sar_m2": 3849,
+        "avg_sold_area_m2": 495,
+        "sales": 83,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 79007,
+        "leases": 357
+      }
+    },
+    {
+      "name_ar": "الجنادرية",
+      "source": "https://khaledalsolami.com/area/al-janadriyah/",
+      "name_en": "Al-Janadriyah",
+      "apartment": {
+        "sale_sar_m2": 4119,
+        "avg_sold_area_m2": 158,
+        "sales": 599,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 25498,
+        "leases": 6056,
+        "zoad_sale_sar_m2": 4119,
+        "zoad_derived_rent_sar_m2_year": 226,
+        "zoad_sales": 599,
+        "zoad_leases": 6710
+      },
+      "villa": {
+        "sale_sar_m2": 2585,
+        "avg_sold_area_m2": 320,
+        "sales": 378,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 77679,
+        "leases": 1272
+      }
+    },
+    {
+      "name_ar": "طويق",
+      "source": "https://khaledalsolami.com/area/tuwaiq/",
+      "name_en": "Tuwaiq",
+      "apartment": {
+        "sale_sar_m2": 4428,
+        "avg_sold_area_m2": 140,
+        "sales": 393,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 23613,
+        "leases": 21752,
+        "zoad_sale_sar_m2": 4428,
+        "zoad_derived_rent_sar_m2_year": 196,
+        "zoad_sales": 393,
+        "zoad_leases": 22665
+      },
+      "villa": {
+        "sale_sar_m2": 2849,
+        "avg_sold_area_m2": 390,
+        "sales": 411,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 47092,
+        "leases": 1110
+      }
+    },
+    {
+      "name_ar": "الحزم",
+      "source": "https://khaledalsolami.com/area/al-hazm/",
+      "name_en": "Al-Hazm",
+      "apartment": {
+        "sale_sar_m2": 3842,
+        "avg_sold_area_m2": 135,
+        "sales": 324,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 21975,
+        "leases": 4888,
+        "zoad_sale_sar_m2": 3842,
+        "zoad_derived_rent_sar_m2_year": 184,
+        "zoad_sales": 324,
+        "zoad_leases": 5358
+      },
+      "villa": {
+        "sale_sar_m2": 3035,
+        "avg_sold_area_m2": 395,
+        "sales": 90,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 41286,
+        "leases": 237
+      }
+    },
+    {
+      "name_ar": "الدار البيضاء",
+      "source": "https://khaledalsolami.com/area/ad-dar-al-baida/",
+      "name_en": "Al-Dar Al-Baida",
+      "apartment": {
+        "sale_sar_m2": 3141,
+        "avg_sold_area_m2": 129,
+        "sales": 196,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 21811,
+        "leases": 16176,
+        "zoad_sale_sar_m2": 3141,
+        "zoad_derived_rent_sar_m2_year": 189,
+        "zoad_sales": 196,
+        "zoad_leases": 17201
+      },
+      "villa": {
+        "sale_sar_m2": 2386,
+        "avg_sold_area_m2": 416,
+        "sales": 162,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 36756,
+        "leases": 281
+      }
+    },
+    {
+      "name_ar": "عكاظ",
+      "source": "https://khaledalsolami.com/area/okaz/",
+      "name_en": "Okaz",
+      "apartment": {
+        "sale_sar_m2": 3507,
+        "avg_sold_area_m2": 167,
+        "sales": 246,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 21758,
+        "leases": 3680,
+        "zoad_sale_sar_m2": 3507,
+        "zoad_derived_rent_sar_m2_year": 181,
+        "zoad_sales": 246,
+        "zoad_leases": 3740
+      },
+      "villa": {
+        "sale_sar_m2": 3166,
+        "avg_sold_area_m2": 390,
+        "sales": 78,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 44211,
+        "leases": 543
+      }
+    },
+    {
+      "name_ar": "العزيزية",
+      "source": "https://khaledalsolami.com/area/al-aziziyah/",
+      "name_en": "Al-Aziziyah",
+      "apartment": {
+        "sale_sar_m2": 3601,
+        "avg_sold_area_m2": 133,
+        "sales": 61,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 21271,
+        "leases": 15462,
+        "zoad_sale_sar_m2": 3601,
+        "zoad_derived_rent_sar_m2_year": 192,
+        "zoad_sales": 47,
+        "zoad_leases": 16116
+      },
+      "villa": {
+        "sale_sar_m2": 2551,
+        "avg_sold_area_m2": 491,
+        "sales": 239,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 43562,
+        "leases": 268
+      }
+    },
+    {
+      "name_ar": "بدر",
+      "source": "https://khaledalsolami.com/area/badr/",
+      "name_en": "Badr",
+      "apartment": {
+        "sale_sar_m2": 3641,
+        "avg_sold_area_m2": 150,
+        "sales": 708,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 20323,
+        "leases": 11763,
+        "zoad_sale_sar_m2": 3640,
+        "zoad_derived_rent_sar_m2_year": 177,
+        "zoad_sales": 708,
+        "zoad_leases": 12619
+      },
+      "villa": {
+        "sale_sar_m2": 2767,
+        "avg_sold_area_m2": 403,
+        "sales": 215,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 42079,
+        "leases": 819
+      }
+    },
+    {
+      "name_ar": "السويدي",
+      "source": "https://khaledalsolami.com/area/as-suwaidi/",
+      "name_en": "Al-Suwaidi",
+      "apartment": {
+        "sale_sar_m2": 4210,
+        "avg_sold_area_m2": 175,
+        "sales": 88,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 19971,
+        "leases": 4071,
+        "zoad_sale_sar_m2": 4210,
+        "zoad_derived_rent_sar_m2_year": 192,
+        "zoad_sales": 88,
+        "zoad_leases": 4368
+      },
+      "villa": {
+        "sale_sar_m2": 2339,
+        "avg_sold_area_m2": 462,
+        "sales": 84,
+        "wide_quarter_spread": false,
+        "rent_sar_year_unit": 47876,
+        "leases": 121
+      }
+    }
+  ]
+}

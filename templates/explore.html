@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+{% if invalid %}<p role="alert">{{t('Invalid scenario. Showing defaults. Check the ranges under Edit assumptions.','مدخلات غير صالحة. نعرض القيم الافتراضية. راجع النطاقات في إعدادات الافتراضات.')}}</p>{% endif %}
+<section class="intro"><div><h1>{{t('Explore Riyadh','استكشف الرياض')}}</h1>
+<div class="meta">{{icon('pin')}} {{t('20 neighborhoods','20 حيًا')}} <i></i> {{t('Apartments','الشقق')}} <i></i> {{icon('calendar')}} {{t('Oct 2025 – Sep 2026','أكتوبر 2025 – سبتمبر 2026')}}</div></div>
+<button class="btn primary" data-open="settings">{{icon('edit')}} {{t('Edit assumptions','تعديل الافتراضات')}}</button></section>
+<div class="explorer">
+<article class="map-panel">
+<div class="maphead row"><h2>{{t('District map','خريطة الأحياء')}}</h2><div class="switch" aria-label="{{t('Map metric','مؤشر الخريطة')}}">
+{% for key,title in [('net_yield','Net yield'),('price_m2','Price / m²'),('rent_m2','Rent / m²')] %}
+<button data-metric="{{key}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{t(title,{'net_yield':'صافي العائد','gross_yield':'العائد الإجمالي','price_m2':'السعر / م²','rent_m2':'الإيجار / م²','price':'السعر','annual_rent':'الإيجار السنوي','total_cost':'التكلفة الإجمالية','net_income':'صافي الدخل'}[key])}}</button>
+{% endfor %}</div></div>
+<div class="canvas">
+<svg id="city" viewBox="-388 -437 790 690" tabindex="0" aria-label="{{t('Riyadh district map. Drag to pan, use plus and minus to zoom, or select a district in the list.','خريطة أحياء الرياض. اسحب للتحريك واستخدم زري التكبير والتصغير أو اختر حيًا من القائمة.')}}">
+<g class="land">{% for d in districts if not d.name %}<path d="{{d.path}}"/>{% endfor %}</g>
+<text class="capital" x="-20" y="30" text-anchor="middle">{{t('RIYADH','الرياض')}}</text>
+{% for d in districts if d.name %}
+<path class="area" data-district="{{d.name}}" d="{{d.path}}"><title>{{district_names[d.name]}}</title></path>
+{% endfor %}
+{% for d in districts if d.name %}
+<g class="tag" data-district="{{d.name}}" transform="translate({{d.x}},{{d.y}})">
+<path/><circle r="5"/><text>{{district_names[d.name]}}</text></g>
+{% endfor %}
+</svg>
+<div class="north" aria-hidden="true">N<svg width="16" height="18" viewBox="0 0 16 18"><path fill="#122e54" d="M8 0 0 18 8 14z"/><path fill="#8094b0" d="M8 0v14l8 4z"/></svg></div>
+<div class="zoom">
+<button id="plus" aria-label="{{t('Zoom in','تكبير')}}">+</button><button id="minus" aria-label="{{t('Zoom out','تصغير')}}">−</button>
+<button id="fit" aria-label="{{t('Reset map','إعادة ضبط الخريطة')}}" title="{{t('Reset map','إعادة ضبط الخريطة')}}"><svg class="icon" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div>
+<a class="credit" href="/static/geography/README.txt">{{t('Districts · Homaily','الأحياء · Homaily')}}</a>
+</div>
+<div class="legend"><span id="low"></span><span class="swatches"></span><span id="high"></span><span class="other">{{t('No benchmark','لا تتوفر بيانات')}}</span></div>
+</article>
+<aside>
+<article class="selection" aria-live="polite">
+<div class="row"><div class="eyebrow">{{icon('pin')}} {{t('Selected district','الحي المحدد')}}</div><span id="arabic" lang="ar" dir="rtl"></span></div>
+<h2 id="name"></h2>
+<div class="figures">
+{% for k,title in [('net_yield','Net yield'),('gross_yield','Gross yield'),('price','Price'),('annual_rent','Annual rent'),('total_cost','Total cost'),('net_income','Net income')] %}
+<div>{{t(title,{'net_yield':'صافي العائد','gross_yield':'العائد الإجمالي','price':'السعر','annual_rent':'الإيجار السنوي','total_cost':'التكلفة الإجمالية','net_income':'صافي الدخل'}[k])}}<strong id="{{k}}"></strong></div>
+{% endfor %}</div>
+<button data-open="settings" class="scenario">{{'%g'|format(scenario.area)}} {{t('m²','م²')}} · {{t('%d vacant month%s'|format(scenario.vacancy,'' if scenario.vacancy==1 else 's'),'أشهر الشغور: %d'|format(scenario.vacancy))}} · {{t('SAR','ر.س')}} {{icon('edit')}}</button>
+<a id="mapAnalyze" class="link" style="margin-top:10px" href="{{url_for('analyzer.property_page', **scenario)}}">{{t('Analyze property','تحليل العقار')}} {{icon('arrow')}}</a>
+</article>
+<article class="directory">
+<div class="row"><h2>{{t('Neighborhoods','الأحياء')}}</h2><span id="count">20</span></div>
+<label class="search">{{icon('search')}}<input type="search" aria-label="{{t('Search English or Arabic names','ابحث عن اسم الحي بالعربية أو الإنجليزية')}}" placeholder="{{t('Search in English or Arabic','ابحث بالعربية أو الإنجليزية')}}"></label>
+<div class="row caption"><span>{{t('District','الحي')}}</span><span id="unit">{{t('Net yield ↓','صافي العائد ↓')}}</span></div>
+<div class="choices">
+{% for row in rows %}<button data-pick="{{row.name}}">{{district_names[row.name]}}<strong></strong></button>{% endfor %}
+<p hidden>{{t('No matching neighborhoods.','لا توجد أحياء مطابقة.')}}</p>
+</div>
+</article>
+</aside></div>
+<script type="application/json" id="records">{{rows|tojson}}</script>
+{% endblock %}

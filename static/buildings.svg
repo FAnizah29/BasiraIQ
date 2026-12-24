@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190">
+<defs>
+<pattern id="mesh" width="9" height="11" patternUnits="userSpaceOnUse"><path d="M0 0H9V11" fill="none" stroke="#d8eeff" opacity=".5" stroke-width=".8"/></pattern>
+<pattern id="floor" width="6" height="8" patternUnits="userSpaceOnUse"><path d="M0 0H6" stroke="#fff" opacity=".6"/></pattern>
+<g id="block" stroke="#c1e3ff" stroke-width=".8">
+<path d="M0 0 68-22 113 1 45 23Z" fill="#ffffff40"/>
+<g transform="skewY(27)"><path d="M0 0H45V220H0Z" fill="#12419e"/><path d="M0 0H45V220H0Z" fill="url(#mesh)"/></g>
+<g transform="translate(45 23) skewY(-18)"><path d="M0 0H68V220H0Z" fill="#438af6"/><path d="M0 0H68V220H0Z" fill="url(#floor)"/><path d="M10 0V220M22 0V220M44 0V220M58 0V220" opacity=".45"/></g></g>
+</defs>
+<path d="M5 183 395 44M27 193 400 60M80 75l244 135M140 24l260 149M203 0v190m100-190v190m43-190v190" stroke="#ddedff" opacity=".24" fill="none"/>
+<use href="#block" x="302" y="78" opacity=".5"/>
+<use href="#block" x="153" y="105" opacity=".68"/>
+<use href="#block" x="228" y="46"/>
+<use href="#block" x="306" y="124"/>
+<use href="#block" x="100" y="165" opacity=".6"/>
+<use href="#block" x="184" y="146"/>
+</svg>

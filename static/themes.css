@@ -1,0 +1,62 @@
+@font-face{font-family:Arabic;src:url(fonts/arabic-Regular.ttf);font-weight:100 499;font-display:swap}
+@font-face{font-family:Arabic;src:url(fonts/arabic-SemiBold.ttf);font-weight:500 649;font-display:swap}
+@font-face{font-family:Arabic;src:url(fonts/arabic-Bold.ttf);font-weight:650 900;font-display:swap}
+:root{--surface:white;--edge:#d4deea}
+.tools{gap:17px}
+#language{font-weight:600;color:var(--ink);font-size:14px}
+#language[lang=ar]{font-family:Arabic}
+#theme svg:last-child,[data-theme=dark] #theme svg:first-child{display:none}
+[data-theme=dark] #theme svg:last-child{display:block}
+#export:not([href]){opacity:.5;pointer-events:none}
+:root[data-theme=dark]{color-scheme:dark;--surface:#152135;--edge:#364861;--line:#2b3b52;--ink:#f1f6ff;--bg:#0b1423;--blue:#80b5ff;--muted:#afc1d9;--pale:#1e375c}
+[data-theme=dark] :is(header,article,dialog,.btn,.search,form input,.zoom,.switch [aria-pressed=true]){background-color:var(--surface);border-color:var(--line)}
+[data-theme=dark] :is(.search,.btn,form input){border-color:var(--edge)}
+[data-theme=dark] :is(.switch,.track,th){background-color:var(--bg)}
+[data-theme=dark] .primary{background:#215fd6;color:white}
+[data-theme=dark] .primary:hover{background:#1448b0}
+[data-theme=dark] .label{color:var(--muted)}
+[data-theme=dark] .spot{background-color:#172e51;background-blend-mode:soft-light}
+[data-theme=dark] .selection{background:linear-gradient(120deg,#14243b,#18335a)}
+[data-theme=dark] :is(.scenario,.pair div){border-color:var(--edge)}
+[data-theme=dark] .canvas{background:#0e192b}
+[data-theme=dark] .land path,[data-theme=dark] .other:before{fill:#24354c;background:#24354c}
+[data-theme=dark] .land path,[data-theme=dark] .area{stroke:#0c182d}
+[data-theme=dark] .area.selected,[data-theme=dark] .area.over{stroke:white}
+[data-theme=dark] :is(.tag text,.capital){stroke:#0d1f38;fill:#f0f6ff}
+[data-theme=dark] .tag.selected text{fill:#97caff}
+[data-theme=dark] .north path{fill:#bcd8ff}
+[data-theme=dark] .credit{color:var(--muted);background:var(--surface)}
+[data-theme=dark] .inputbox input{background:none}
+[lang=ar] body,[lang=ar] :is(h1,h2,h3,strong,small,select,.hero-place,.tag text,.capital,.eyebrow){font-family:Arabic,Plex,sans-serif;letter-spacing:0}
+html[lang=ar] .tools{margin-left:0;margin-right:auto}
+html[lang=ar] .pair div+div{border:0;border-right:1px solid var(--line);padding-left:0;padding-right:16px}
+html[lang=ar] :is(.bar,td:first-child,th:first-child){text-align:right}
+html[lang=ar] :is(.bar strong,dd,table){text-align:left}
+html[lang=ar] .close{right:auto;left:20px}
+html[lang=ar] dialog h2{padding:0 0 0 24px}
+html[lang=ar] .other{margin-left:0;margin-right:auto}
+html[lang=ar] .link svg,html[lang=ar] td svg{transform:scaleX(-1)}
+html[lang=ar] :is(.tag,.capital){direction:ltr}
+html[lang=ar] :is(.figures strong,.bar strong,.choices strong,.pair strong,td[data-value],#low,#high){unicode-bidi:plaintext}
+html[lang=ar] td:first-child,html[lang=ar] th:first-child{padding-inline:16px 4px}
+html[lang=ar] .meta{font-size:13px}
+@media(max-width:1100px){.top{gap:3%}nav{gap:16px}.tools{gap:13px}}
+@media(max-width:960px){#export span{display:none}#export{padding:8px}}
+@media(max-width:830px){.top{row-gap:6px}nav{justify-content:space-between}}
+@media(max-width:520px){.tools{gap:12px}.tools .icon{width:18px}.tools #export{background:transparent;border:0;padding:1px}.brand{font-size:20px}.brand img{margin-right:5px;width:25px}nav{font-size:12px;gap:4px}#language{font-size:13px}html[lang=ar] nav{font-size:13px}html[lang=ar] .meta{font-size:12px}}
+@media(max-width:365px){nav{font-size:11px}.tools{gap:9px}.brand{font-size:18px}}
+
+.jump{display:none}
+@media(max-width:820px){.jump{display:flex;margin-top:12px}}
+[data-theme=dark] .curve button i:not(.below){background:#416da5}
+[data-theme=dark] .curve button:is([aria-pressed=true],:hover) i{background:#91c4ff}
+[data-theme=dark] .bar:first-child b{background:#91c4ff}
+[data-theme=dark] .tag path{stroke:#94b3d4}
+[lang=ar] .spot{padding-bottom:156px}
+[lang=ar] .amounts strong{direction:ltr;text-align:right}
+[lang=ar] .hero-rate strong{letter-spacing:0}
+@media(max-width:600px){[lang=ar] .spot{padding-bottom:128px}}
+
+@media(min-width:831px) and (max-width:1180px){.top{gap:2%}nav{gap:13px;font-size:14px}#export span{display:none}#export{padding:7px}.tools{gap:10px}}
+@media(min-width:831px) and (max-width:960px){nav{font-size:12px;gap:10px}.brand{font-size:21px}.tools{gap:8px}}
+@media(max-width:600px){nav{gap:6px;line-height:1.15;height:51px}nav a{flex:1;text-align:center;font-size:12px}html[lang=ar] nav a{font-size:12px}}

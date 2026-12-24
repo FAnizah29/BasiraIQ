@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set sar=t('SAR','ر.س') %}
+{% macro number(key,label,unit,minimum=0,maximum=1000000000000) %}
+<label>{{label}}<span class="inputbox">
+<input name="{{key}}" type="number" inputmode="decimal" min="{{minimum}}" max="{{maximum}}" step="any"
+{% if key in ['price','rent'] %}value="{{overrides.get(key,'')}}" placeholder="{{'{:,.2f}'.format(data.estimates['price' if key=='price' else 'annual_rent'])}}"
+{% else %}required value="{{((data.target if key=='target' else scenario[key])|string).removesuffix('.0')}}"{% endif %}>
+<span>{{unit}}</span></span></label>{% endmacro %}
+<section class="intro"><div><h1>{{t('Property analyzer','تحليل العقار')}}</h1>
+<div class="meta">{{icon('pin')}} {{t('Riyadh apartments','شقق الرياض')}} <i></i> {{t('Cash purchase','شراء نقدي')}} <i></i> {{t('Oct 2025 – Sep 2026','أكتوبر 2025 – سبتمبر 2026')}}</div></div>
+<a class="btn" href="/analyzer">{{icon('reset')}} {{t('Reset defaults','استعادة القيم الافتراضية')}}</a></section>
+<div class="workspace">
+<article class="inputs"><form id="analysis" action="/analyzer">
+<h2>{{icon('home')}} {{t('Property details','تفاصيل العقار')}}</h2>
+<label>{{t('Neighborhood','الحي')}}<select name="district">
+{% for n in areas %}<option value="{{n}}" {{'selected' if n==name}}>{{district_names[n]}}</option>{% endfor %}</select></label>
+<div class="two">{{number('area',t('Apartment area','مساحة الشقة'),t('m²','م²'),0.01,10000)}}{{number('target',t('Target net yield','صافي العائد المستهدف'),'%')}}</div>
+<div class="row input-title"><h3>{{t('Price & rent','السعر والإيجار')}}</h3><button id="estimates" type="button" class="link">{{t('Use estimates','استخدام التقديرات')}}</button></div>
+<div class="two">{{number('price',t('Purchase price','سعر الشراء'),sar,0.01)}}{{number('rent',t('Annual rent','الإيجار السنوي'),sar)}}</div>
+<p class="note">{{t('Leave blank to use the neighborhood estimates shown.','اترك الحقلين فارغين لاستخدام تقديرات الحي المعروضة.')}}</p>
+<h3 class="input-title">{{t('Costs & vacancy','التكاليف والشغور')}}</h3>
+<div class="two">{{number('fees',t('Purchase fees','رسوم الشراء'),sar)}}{{number('expenses',t('Annual expenses','المصاريف السنوية'),sar)}}</div>
+<label class="vacancy"><span class="row">{{t('Vacant months per year','أشهر الشغور سنويًا')}}<output id="months">{{scenario.vacancy}}</output></span>
+<input dir="ltr" type="range" min="0" max="12" step="1" name="vacancy" value="{{scenario.vacancy}}"></label>
+<div class="ticks" dir="ltr">{% for m in [0,3,6,9,12] %}<span>{{m}}</span>{% endfor %}</div>
+<div class="live" role="status" id="state">{{t('Results update automatically','تُحدّث النتائج تلقائيًا')}}</div>
+<noscript><button class="btn primary">{{t('Calculate','احسب')}}</button></noscript>
+<a class="jump link" href="#outcome">{{t('View results','عرض النتائج')}} <bdi dir="ltr">{{'%.2f'|format(data.rate)}}%</bdi> ↓</a>
+</form></article>
+<div class="outcome" id="outcome">{% include 'results.html' %}</div>
+</div>
+{% endblock %}
