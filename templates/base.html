@@ -22,6 +22,7 @@
 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ paths[key] }}"/></svg>
 {%- endmacro %}
 {% macro close() %}<button class="close" aria-label="{{t('Close','إغلاق')}}" data-close>{{icon('close')}}</button>{% endmacro %}
+{% set comparing = request.endpoint == 'compare' %}
 {% set finding = request.endpoint == 'finder' %}
 {% set mapping = request.endpoint == "explore" %}
 <!doctype html>
@@ -29,10 +30,11 @@
 <head>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('basira-theme')||'light'}catch{}</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{t('Investment Finder','البحث عن استثمار') if finding else t('Property analyzer','تحليل العقار') if analyzing else t('Explore Riyadh','استكشف الرياض') if mapping else t('Market overview','نظرة عامة على السوق')}} · BasiraIQ</title>
+<title>{{t('Compare neighborhoods','مقارنة الأحياء') if comparing else t('Investment Finder','البحث عن استثمار') if finding else t('Property analyzer','تحليل العقار') if analyzing else t('Explore Riyadh','استكشف الرياض') if mapping else t('Market overview','نظرة عامة على السوق')}} · BasiraIQ</title>
 <link rel="icon" href="/static/mark.svg"><link rel="stylesheet" href="/static/style.css">
 <script defer src="/static/shared.js"></script>
-{% if finding %}<link rel="stylesheet" href="/static/finder.css"><script defer src="/static/finder.js"></script>
+{% if comparing %}<link rel="stylesheet" href="/static/compare.css"><script defer src="/static/compare.js"></script>
+{% elif finding %}<link rel="stylesheet" href="/static/finder.css"><script defer src="/static/finder.js"></script>
 {% elif analyzing %}<link rel="stylesheet" href="/static/analyzer.css"><script defer src="/static/analyzer.js"></script>
 {% elif mapping %}<link rel="stylesheet" href="/static/map.css"><script defer src="/static/map.js"></script>
 {% else %}<script defer src="/static/overview.js"></script>{% endif %}
@@ -40,18 +42,20 @@
 <body id="overview">
 <header><div class="wrap top">
 <a class="brand" dir="ltr" href="{{url_for('overview', **scenario)}}"><img src="/static/mark.svg" width="35" height="35" alt="">Basira<span>IQ</span></a>
-<nav><a href="{{url_for('overview', **scenario)}}" class="{{'active' if not mapping and not analyzing and not finding}}">{{t('Overview','نظرة عامة')}}</a>
+<nav><a href="{{url_for('overview', **scenario)}}" class="{{'active' if not mapping and not analyzing and not finding and not comparing}}">{{t('Overview','نظرة عامة')}}</a>
 <a href="{{url_for('explore', **scenario)}}" class="{{'active' if mapping}}">{{t('Explore Riyadh','استكشف الرياض')}}</a>
 <a id="analyzeNav" href="{{url_for('analyzer.property_page', **scenario)}}" class="{{'active' if analyzing}}">{{t('Property Analyzer','تحليل العقار')}}</a>
-<a href="{{url_for('finder', **scenario)}}" class="{{'active' if finding}}">{{t('Investment Finder','البحث عن استثمار')}}</a></nav>
+<a href="{{url_for('finder', **scenario)}}" class="{{'active' if finding}}">{{t('Investment Finder','البحث عن استثمار')}}</a>
+<a id="compareNav" href="{{url_for('compare', **scenario)}}" class="{{'active' if comparing}}">{{t('Compare','مقارنة')}}</a></nav>
 <div class="tools"><button id="language" lang="{{t('ar','en')}}">{{t('العربية','English')}}</button>
 <button id="theme" aria-label="{{t('Toggle dark mode','تبديل الوضع الداكن')}}">{{icon('moon')}}{{icon('sun')}}</button>
 <button data-open="sources" aria-label="{{t('Data sources','مصادر البيانات')}}" title="{{t('Data sources','مصادر البيانات')}}">{{icon('info')}}</button>
-<a class="btn" id="export" aria-label="{{t('Export CSV','تصدير CSV')}}" href="{{url_for('finder',export='csv',**dict(scenario,**filters)) if finding else url_for('download', **scenario)}}">{{icon('download')}} <span>{{t('Export CSV','تصدير CSV')}}</span></a></div>
+<a class="btn" id="export" aria-label="{{t('Export CSV','تصدير CSV')}}" href="{{url_for('compare',first=first,second=second,export='csv',**scenario) if comparing else url_for('finder',export='csv',**dict(scenario,**filters)) if finding else url_for('download', **scenario)}}">{{icon('download')}} <span>{{t('Export CSV','تصدير CSV')}}</span></a></div>
 </div></header>
 <main class="wrap">{% block content %}{% endblock %}<dialog id="settings" aria-labelledby="editTitle">{{close()}}<h2 id="editTitle">{{t('Edit assumptions','تعديل الافتراضات')}}</h2>
-<p>{{t('Apply the same purchase and rental assumptions to all 20 neighborhoods.','تطبيق افتراضات الشراء والتأجير نفسها على الأحياء العشرين.')}}</p>
+<p>{{t('Apply these assumptions to both neighborhoods.','تطبيق هذه الافتراضات على الحيّين.') if comparing else t('Apply the same purchase and rental assumptions to all 20 neighborhoods.','تطبيق افتراضات الشراء والتأجير نفسها على الأحياء العشرين.')}}</p>
 <form action="{{request.path}}">
+{% if comparing %}<input type="hidden" name="first" value="{{first}}"><input type="hidden" name="second" value="{{second}}">{% endif %}
 {% for k,label in [('area','Apartment area (m²)'),('fees','One-time purchase costs (SAR)'),('expenses','Annual expenses (SAR)'),('vacancy','Vacant months per year')] %}
 <label>{{t(label,dict(area='مساحة الشقة (م²)',fees='رسوم الشراء (ر.س)',expenses='المصاريف السنوية (ر.س)',vacancy='أشهر الشغور سنويًا')[k])}}<input required type="number" name="{{k}}" value="{{scenario[k]}}" min="{{0.01 if k=='area' else 0}}" max="{{dict(area=10000,vacancy=12).get(k,1000000000000)}}" step="{{1 if k=='vacancy' else 'any'}}"></label>
 {% endfor %}

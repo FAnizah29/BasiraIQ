@@ -48,6 +48,9 @@ function selectDistrict(name) {
   remember('district', name);
   params.set('district',name);
   history.replaceState(null,'',location.pathname+'?'+params);
+  const comparison = new URL(document.getElementById('compareNav').href);
+  comparison.searchParams.set('first',name);
+  document.getElementById('compareNav').href = comparison.href;
   linkDistrict('mapAnalyze',name);
   linkDistrict('analyzeNav',name);
   const row = rows.find(item => item.name === name);

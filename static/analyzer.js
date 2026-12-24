@@ -16,7 +16,9 @@ function links(params) {
   for (const key of ['price','rent','target']) query.delete(key);
   for (const a of document.querySelectorAll('nav a, a.brand')) {
     const path = new URL(a.href).pathname;
-    a.href = path + '?' + (path === '/analyzer' ? params : query);
+    const next = new URLSearchParams(path === '/analyzer' ? params : query);
+    if (path === '/compare') next.set('first',params.get('district'));
+    a.href = path + '?' + next;
   }
 }
 function refresh() {

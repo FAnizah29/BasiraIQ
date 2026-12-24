@@ -56,6 +56,39 @@ def explore():
                            scenario=scenario, invalid=invalid), 400 if invalid else 200
 
 
+@app.get("/compare")
+def compare():
+    scenario = read_scenario()
+    first = request.args.get("first", "Al-Rimal")
+    second = request.args.get("second", "Al-Qadisiyah" if first != "Al-Qadisiyah" else "Al-Rimal")
+    names = [first, second]
+    if not scenario or first == second or any(n not in project.NEIGHBORHOODS for n in names):
+        return render_template("invalid.html"), 400
+
+    rows = []
+    for name in names:
+        row = project.assess_area(name, scenario["area"], scenario["fees"],
+                                  scenario["expenses"], scenario["vacancy"])
+        row.update(project.NEIGHBORHOODS[name])
+        rows.append(row)
+    if request.args.get("export") == "csv":
+        return export_rows(rows, scenario, filename="BasiraIQ-comparison.csv")
+
+    # Each point uses the same costs and size. Only vacant months change.
+    for row in rows:
+        row["curve"] = [project.stress_test(row["annual_rent"], month, scenario["expenses"],
+                                             0, row["total_cost"])[1] for month in range(13)]
+    values = [value for row in rows for value in row["curve"]]
+    low, high = min(0, min(values)), max(0, max(values))
+    for row in rows:
+        row["heights"] = [100 * (value - low) / (high - low) for value in row["curve"]]
+    path = Path(app.static_folder) / "geography" / "riyadh.json"
+    shapes = {d["name"]: d["path"] for d in json.loads(path.read_text(encoding="utf-8"))
+              if d["name"] in names}
+    return render_template("compare.html", rows=rows, shapes=shapes, scenario=scenario,
+                           first=first, second=second, zero=-100 * low / (high - low))
+
+
 @app.get("/overview.csv")
 def download():
     scenario = read_scenario()
@@ -64,7 +97,7 @@ def download():
     return export_rows(results(scenario), scenario)
 
 
-def export_rows(rows, scenario, finder=None):
+def export_rows(rows, scenario, finder=None, filename="BasiraIQ.csv"):
     output = StringIO()
     writer = csv.writer(output)
     extra = []
@@ -92,7 +125,8 @@ def export_rows(rows, scenario, finder=None):
                          scenario["expenses"], scenario["vacancy"], row["price"],
                          row["total_cost"], row["annual_rent"], row["net_income"],
                          row["gross_yield"], row["net_yield"], "Oct 2025 - Sep 2026"] + extra)
-    filename = "BasiraIQ-finder.csv" if finder else "BasiraIQ.csv"
+    if finder:
+        filename = "BasiraIQ-finder.csv"
     return Response("\ufeff" + output.getvalue(), mimetype="text/csv",
                     headers={"Content-Disposition": f"attachment; filename={filename}"})
 

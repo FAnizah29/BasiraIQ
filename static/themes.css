@@ -60,3 +60,9 @@ html[lang=ar] .meta{font-size:13px}
 @media(min-width:831px) and (max-width:1180px){.top{gap:2%}nav{gap:13px;font-size:14px}#export span{display:none}#export{padding:7px}.tools{gap:10px}}
 @media(min-width:831px) and (max-width:960px){nav{font-size:12px;gap:10px}.brand{font-size:21px}.tools{gap:8px}}
 @media(max-width:600px){nav{gap:6px;line-height:1.15;height:51px}nav a{flex:1;text-align:center;font-size:12px}html[lang=ar] nav a{font-size:12px}}
+
+/* Keep all five destinations visible across laptop and phone widths. */
+@media(min-width:831px){.top{gap:3%}nav{gap:20px}}
+@media(min-width:831px) and (max-width:1120px){.top{gap:1.6%}nav{gap:11px;font-size:13px}.tools{gap:10px}.brand{font-size:20px}}
+@media(min-width:831px) and (max-width:990px){nav{font-size:12px;gap:9px}.brand img{width:24px;margin-right:4px}.tools{gap:7px}.tools .icon{width:17px}.tools #export{padding:3px}}
+@media(max-width:480px){nav{gap:3px}nav a,html[lang=ar] nav a{font-size:clamp(10px,2.9vw,12px);flex:1 1 auto}nav a:first-child,nav a:last-child{flex:0 0 auto}}

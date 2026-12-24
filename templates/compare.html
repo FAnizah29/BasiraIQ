@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+{% set sar=t('SAR','ر.س') %}
+{% macro money(x) %}{{'{:,.2f}'.format(x).removesuffix('.00')}}{% endmacro %}
+{% macro rate(x) %}{{'%.2f'|format(x)}}%{% endmacro %}
+<section class="intro"><div><h1>{{t('Compare neighborhoods','مقارنة الأحياء')}}</h1>
+<div class="meta">{{icon('pin')}} {{t('Riyadh apartments','شقق الرياض')}} <i></i> {{'%g'|format(scenario.area)}} {{t('m²','م²')}} <i></i> {{t('Oct 2025 – Sep 2026','أكتوبر 2025 – سبتمبر 2026')}}</div></div>
+<button class="btn primary" data-open="settings">{{icon('edit')}} {{t('Edit assumptions','تعديل الافتراضات')}}</button></section>
+<section id="comparison">
+<div class="pair-grid">
+{% for row in rows %}
+<article class="district-card side{{loop.index}}">
+<svg class="outline" aria-hidden="true"><path d="{{shapes[row.name]}}"/></svg>
+<label><span class="mark"></span>{{t('Neighborhood','الحي')}} {{loop.index}}
+<select name="{{'first' if loop.first else 'second'}}">
+{% for n,label in district_names.items() %}<option value="{{n}}" {{'selected' if n==row.name}} {{'disabled' if n in [first, second] and n!=row.name}}>{{label}}</option>{% endfor %}
+</select></label>
+<div class="card-values">
+<div>{{t('Net yield','صافي العائد')}}<strong dir="ltr">{{rate(row.net_yield)}}</strong></div>
+<div>{{t('Total cost','التكلفة الإجمالية')}}<strong><bdi>{{money(row.total_cost)}}</bdi> <small>{{sar}}</small></strong></div>
+<div>{{t('Annual net income','صافي الدخل السنوي')}}<strong><bdi dir="ltr">{{money(row.net_income)}}</bdi> <small>{{sar}}</small></strong></div>
+</div>
+</article>
+{% endfor %}
+<button id="swap" aria-label="{{t('Swap neighborhoods','تبديل الحيّين')}}" title="{{t('Swap neighborhoods','تبديل الحيّين')}}"><svg class="icon" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg></button>
+</div>
+<div class="compare-grid">
+<article class="breakdown">
+<div class="row"><h2>{{t('Side by side','المقارنة التفصيلية')}}</h2><span class="note">{{sar}}</span></div>
+<div class="line headings"><span>{{t('Metric','المؤشر')}}</span>{% for row in rows %}<span class="side{{loop.index}}"><i class="mark"></i>{{district_names[row.name]}}</span>{% endfor %}</div>
+{% for key,label in [('price_m2',t('Sale price / m²','سعر البيع / م²')),('rent_m2',t('Yearly rent / m²','الإيجار السنوي / م²')),('price',t('Purchase price','سعر الشراء')),('annual_rent',t('Annual rent','الإيجار السنوي')),('net_income',t('Net income','صافي الدخل')),('gross_yield',t('Gross yield','العائد الإجمالي')),('net_yield',t('Net yield','صافي العائد'))] %}
+{% set scale=[rows[0][key]|abs,rows[1][key]|abs,0.000001]|max %}
+<div class="line"><span>{{label}}</span>{% for row in rows %}<div class="side{{loop.index}}"><bdi dir="ltr">{{rate(row[key]) if 'yield' in key else money(row[key])}}</bdi>
+{% if rows[0][key]>=0 and rows[1][key]>=0 %}<div class="rail"><i style="width:{{100*row[key]/scale}}%"></i></div>{% endif %}</div>{% endfor %}</div>
+{% endfor %}
+<div class="line actions"><span>{{t('Property analyzer','تحليل العقار')}}</span>{% for row in rows %}<a class="link side{{loop.index}}" aria-label="{{t('Analyze','تحليل')}} {{district_names[row.name]}}" href="{{url_for('analyzer.property_page', district=row.name, **scenario)}}">{{t('Analyze','تحليل')}} {{icon('arrow')}}</a>{% endfor %}</div>
+</article>
+<article class="risk">
+<div class="row"><h2>{{t('Yield by vacancy','العائد حسب الشغور')}}</h2>{{icon('chart')}}</div>
+<p class="note">{{t('Select a bar to change vacant months for both neighborhoods.','اختر عمودًا لتغيير عدد أشهر الشغور في الحيّين.')}}</p>
+<div class="legend-pair">{% for row in rows %}<span class="side{{loop.index}}"><i class="mark"></i>{{district_names[row.name]}}</span>{% endfor %}</div>
+<div class="plot" dir="ltr" style="--zero:{{zero}}%">
+{% for month in range(13) %}<button data-month="{{month}}" aria-pressed="{{'true' if scenario.vacancy==month else 'false'}}" aria-label="{{t('Vacant months','أشهر الشغور')}} {{month}} · {{rate(rows[0].curve[month])}} / {{rate(rows[1].curve[month])}}">
+{% for row in rows %}<i class="side{{loop.index}}" style="bottom:{{[zero,row.heights[month]]|min}}%;height:{{(row.heights[month]-zero)|abs}}%"></i>{% endfor %}<span>{{month}}</span>
+</button>{% endfor %}
+</div>
+<div class="readout" aria-live="polite">
+{% for month in range(13) %}<div data-preview="{{month}}" {{'hidden' if scenario.vacancy!=month}}>
+<span>{{t('Vacant months','أشهر الشغور')}} <b>{{month}}</b></span>{% for row in rows %}<strong class="side{{loop.index}}"><i class="mark"></i><bdi dir="ltr">{{rate(row.curve[month])}}</bdi></strong>{% endfor %}
+</div>{% endfor %}
+</div>
+{% set delta=rows[0].net_yield-rows[1].net_yield %}
+{% set lead=rows[0] if delta>0 else rows[1] %}
+<div class="difference"><h3>{{t('Net yield difference','فرق صافي العائد')}}</h3>
+{% if delta|abs<0.000000001 %}{{t('Both neighborhoods have the same net yield.','صافي العائد متساوٍ في الحيّين.')}}
+{% else %}<b>{{district_names[lead.name]}}</b> {{t('leads by','يتقدم بفارق')}} <bdi dir="ltr">{{'%.3f'|format(delta|abs) if delta|abs>=0.001 else '< 0.001'}}</bdi> {{t('percentage points.','نقطة مئوية.')}}{% endif %}
+</div>
+</article>
+</div>
+<div class="shared note">{{t('Shared assumptions','الافتراضات المشتركة')}} · {{t('Purchase fees','رسوم الشراء')}} {{money(scenario.fees)}} {{sar}} · {{t('Annual expenses','المصاريف السنوية')}} {{money(scenario.expenses)}} {{sar}} · {{t('Vacant months','أشهر الشغور')}} {{scenario.vacancy}}</div>
+</section>
+<p role="alert" id="compareError" hidden>{{t('Could not refresh the comparison. Please retry.','تعذّر تحديث المقارنة. حاول مرة أخرى.')}}</p>
+{% endblock %}

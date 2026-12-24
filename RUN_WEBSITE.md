@@ -48,3 +48,11 @@ Run py -m unittest discover to test the Flask pages. The analyzer and interface 
 Visit http://127.0.0.1:5000/finder to filter the historical apartment scenarios by total cost and minimum net yield. Rank by net yield, net income or lowest price. The default 120 m² example returns 12 matches. At three vacant months four still qualify and eight drop out. Select a row for its price, annual rent and links to the map and Analyzer. CSV exports include only the current tab and use its sort order.
 
 The vacancy test always uses at least as many vacant months as the initial scenario. The budget includes purchase fees. The map now supports dragging, wheel zoom, double-click, two-finger pinch, and keyboard arrows with +, − and Home when focused.
+
+## Compare neighborhoods
+
+Open http://127.0.0.1:5000/compare and choose two different neighborhoods. The default example compares Al-Rimal and Al-Qadisiyah. The center button swaps their positions. The district outlines use the existing simplified local map data.
+
+Edit assumptions applies the same area, one-time fees, annual expenses and vacancy to both districts. Hover or focus a month to preview net yields. Click or press Enter to apply it. The difference is calculated from unrounded yields in percentage points. Export CSV saves both scenarios in comparison order. Analyze opens the selected district with the same inputs.
+
+The comparison page, browser interactions and tests are AI-assisted. All property estimates and vacancy calculations call the existing project.py functions.
